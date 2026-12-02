@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Research · 研搜工作台</title>
+  <link rel="stylesheet" href="/static/workbench.css">
+  <script src="/static/workbench.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/">Deep Research <span>研搜工作台</span></a>
+    <form id="access-form">
+      <label for="token">访问令牌</label>
+      <input id="token" type="password" autocomplete="off">
+      <button type="submit" class="secondary">连接</button>
+    </form>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="mode" id="mode" aria-live="polite"></div>
+      <h1>技术选型研搜</h1>
+      <p>从开放问题出发，逐项核查网页与资料，生成可追溯的研究报告。</p>
+    </section>
+    <div class="workbench">
+      <section class="compose" aria-labelledby="compose-title">
+        <h2 id="compose-title">发起研究</h2>
+        <form id="research-form">
+          <label for="question">研究问题</label>
+          <textarea id="question" name="question" rows="3" required maxlength="2000">FastAPI 长任务进度推送应该选 SSE 还是 WebSocket？</textarea>
+          <label for="topic">主题</label>
+          <input id="topic" name="topic" value="fastapi" required maxlength="100">
+          <label for="constraints">使用场景与约束</label>
+          <textarea id="constraints" name="constraints" rows="2" maxlength="2000" placeholder="例如浏览器只接收进度，服务部署在 NGINX 后面"></textarea>
+          <label class="check"><input id="clarify" type="checkbox"> 开始搜证前澄清需求</label>
+          <fieldset>
+            <legend>附加资料</legend>
+            <div id="documents" class="documents"></div>
+            <div class="upload">
+              <input id="file" type="file" accept=".txt,.md,.pdf" aria-label="选择资料文件">
+              <button id="upload" class="secondary" type="button">上传</button>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="submit">开始研究</button>
+            <button type="button" id="followup" class="secondary" hidden>基于当前报告追问</button>
+          </div>
+        </form>
+        <details>
+          <summary>保存主题偏好</summary>
+          <form id="preferences">
+            <label for="note">偏好或常用来源</label>
+            <textarea id="note" rows="2" maxlength="2000" required></textarea>
+            <button type="submit" class="secondary">保存到当前主题</button>
+          </form>
+        </details>
+        <p id="notice" role="status"></p>
+      </section>
+      <section class="workspace" aria-labelledby="workspace-title">
+        <div class="section-head">
+          <h2 id="workspace-title">研究进度</h2>
+          <select id="history" aria-label="打开历史任务"><option value="">历史任务</option></select>
+        </div>
+        <div id="run-state" class="run-state" role="status">提交问题后，这里会显示研究进度和证据。</div>
+        <form id="clarification" hidden>
+          <label id="clarification-label" for="answer">补充研究条件</label>
+          <textarea id="answer" rows="2" required maxlength="2000"></textarea>
+          <button type="submit">继续研究</button>
+        </form>
+        <details id="progress" hidden>
+          <summary>执行轨迹</summary>
+          <ol id="events" class="events"></ol>
+        </details>
+        <section id="result" aria-labelledby="report-title" hidden>
+          <div class="section-head">
+            <h2 id="report-title">研究报告</h2>
+            <button id="download" type="button" class="secondary">下载 Markdown</button>
+          </div>
+          <p id="coverage" class="coverage"></p>
+          <div id="report"></div>
+          <details><summary>证据快照</summary><div id="evidence"></div></details>
+          <button id="audit" type="button" class="secondary">下载 JSON 审计记录</button>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

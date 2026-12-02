@@ -1,0 +1,29 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+      - run: uv sync --locked --python 3.12
+      - run: uv run --locked ruff check research tests scripts
+      - run: uv run --locked ruff format --check research tests scripts
+      - run: uv run --locked pytest -q
+      - run: uv run --locked python -m research evaluate
+      - if: runner.os == 'Linux'
+        run: docker build -t deep-research:ci .
+      - if: runner.os == 'Linux'
+        run: |
+          docker run -d --name deep-research-ci --init --read-only --tmpfs /tmp \
+            --mount source=deep-research-ci-data,target=/data \
+            -p 127.0.0.1:8000:8000 deep-research:ci
+          trap 'docker logs deep-research-ci; docker rm -f deep-research-ci' EXIT
+          uv run --locked python -m scripts.smoke_http
