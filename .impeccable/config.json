@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "research/static/index.html"
+        ],
+        "createdAt": "2026-12-02T13:40:33.636Z",
+        "reason": "Agent review: Chromium measured 16–32 px of panel padding on both reported sections across 320–1440 px viewports."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "files": [
+          "research/static/index.html"
+        ],
+        "createdAt": "2026-12-02T13:40:33.733Z",
+        "reason": "Agent review: the existing heading stack uses this family only when installed locally and otherwise uses the verified serif fallback."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "files": [
+          "research/static/index.html"
+        ],
+        "createdAt": "2026-12-02T13:40:33.808Z",
+        "reason": "Agent review: the existing body stack uses this family only when installed locally and otherwise uses the verified sans-serif fallback."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "research/static/index.html"
+        ],
+        "createdAt": "2026-12-02T13:40:33.894Z",
+        "reason": "Agent review: retain the workbench paper surfaces paired with dark green text and masthead, as verified on desktop and mobile."
+      }
+    ]
+  }
+}
